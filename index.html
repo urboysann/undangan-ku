@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Celebration of Anindia Daivanda | Sweet 17</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght=0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+       <source src="audio/ulangtahun.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="music-control" class="music-floating-btn hidden" onclick="toggleMusic()">
+        <i id="music-icon" class="fa-solid fa-disc fa-spin"></i>
+    </button>
+
+    <div id="cover-page" class="cover-container">
+        <div class="cover-content">
+            <div class="stars-decor">
+                <span class="star">★</span> <span class="star">☆</span> <span class="star">★</span>
+            </div>
+            <div class="badge-17">17</div>
+            <h2 class="sub-title-cover">Sweet Seventeen</h2>
+            <h1 class="main-title">Anindia Daivanda</h1>
+            <p class="dear-text">Dear:</p>
+            <h3 class="guest-name" id="guest-name">Tante Mita & Keluarga</h3>
+            <button class="btn-gold" onclick="openInvitation()">
+                <i class="fa-solid fa-envelope-open"></i> OPEN INVITATION
+            </button>
+        </div>
+    </div>
+
+    <div id="main-content" class="main-wrapper hidden">
+        
+        <header class="main-header">
+            <div class="stars-decor">★ ★ ★</div>
+            <div class="badge-17-small">17</div>
+            <h2 class="script-font">Sweet Seventeen</h2>
+            <h1 class="serif-font">Anindia Daivanda</h1>
+            <p class="parents-name">Putri Tercinta dari Bapak Wisnu & Ibu Galih</p>
+        </header>
+
+        <section class="section-card dynamic-fade">
+            <h3 class="section-title">Birthday Dinner</h3>
+            <p class="intro-p">Dengan penuh rasa syukur dan kebahagiaan, kami mengundang Anda untuk hadir dalam perayaan ulang tahun yang ke-17 putri kami:</p>
+            
+            <div class="event-details">
+                <div class="detail-item">
+                    <i class="fa-regular fa-calendar-days gold-icon"></i>
+                    <h4>Hari & Tanggal</h4>
+                    <p>Sabtu, 15 Agustus 2026</p>
+                </div>
+                
+                <div class="detail-item">
+                    <i class="fa-regular fa-clock gold-icon"></i>
+                    <h4>Waktu</h4>
+                    <p>Pukul 17.00 WITA - Selesai</p>
+                </div>
+
+                <div class="detail-item">
+                    <i class="fa-solid fa-location-dot gold-icon"></i>
+                    <h4>Tempat</h4>
+                    <p><strong>The Brass Bali</strong></p>
+                    <p class="address-text">Jl. Prof. Moh. Yamin No.1A, Sumerta Kelod, Denpasar Timur, Bali</p>
+                    <a href="https://maps.app.goo.gl/UgdATo1Gjfqfh2GW7?g_st=aw" target="_blank" class="btn-map">
+                        <i class="fa-solid fa-map-location-dot"></i> Lihat Google Maps
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card text-center">
+            <h3 class="section-title-small">Menuju Hari Bahagia</h3>
+            <div class="countdown-container">
+                <div class="countdown-box">
+                    <span id="days">00</span>
+                    <p>Hari</p>
+                </div>
+                <div class="countdown-box">
+                    <span id="hours">00</span>
+                    <p>Jam</p>
+                </div>
+                <div class="countdown-box">
+                    <span id="minutes">00</span>
+                    <p>Menit</p>
+                </div>
+                <div class="countdown-box">
+                    <span id="seconds">00</span>
+                    <p>Detik</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card dresscode-box text-center">
+            <i class="fa-solid fa-shirt gold-icon-large"></i>
+            <h3 class="section-title">Dresscode</h3>
+            <p>Untuk menambah keselarasan momen istimewa ini, para tamu undangan diharapkan mengenakan pakaian bernuansa:</p>
+            <div class="dresscode-badge">WHITE (PUTIH)</div>
+        </section>
+
+        <section class="section-card">
+            <h3 class="section-title">Konfirmasi Kehadiran (RSVP)</h3>
+            <p class="text-center" style="margin-bottom: 20px;">Mohon konfirmasikan kehadiran Anda sebelum tanggal pelaksanaan.</p>
+            
+            <form id="rsvp-form" onsubmit="handleRSVP(event)">
+                <div class="form-group">
+                    <label for="name">Nama Lengkap</label>
+                    <input type="text" id="name" required placeholder="Masukkan nama Anda">
+                </div>
+                
+                <div class="form-group">
+                    <label>Konfirmasi Kehadiran</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="attendance" value="Hadir" checked> Ya, Saya Akan Hadir
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="attendance" value="Tidak Hadir"> Maaf, Saya Berhalangan
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="pax">Jumlah Tamu</label>
+                    <select id="pax">
+                        <option value="1">1 Orang</option>
+                        <option value="2">2 Orang</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-gold-block">Kirim Konfirmasi</button>
+            </form>
+        </section>
+
+        <section class="section-card">
+            <h3 class="section-title">Best Wishes & Prayers</h3>
+            <div class="comment-form-box">
+                <input type="text" id="wish-name" placeholder="Nama Anda" class="form-control-light">
+                <textarea id="wish-text" rows="3" placeholder="Tulis ucapan atau doa manis Anda di sini..." class="form-control-light"></textarea>
+                <button type="button" onclick="addWish()" class="btn-gold" style="margin-top: 10px; width: 100%;">Kirim Ucapan</button>
+            </div>
+
+            <div class="wishes-display" id="wishes-box">
+                <div class="wish-item">
+                    <h5>Tante Mita <span class="verified-badge"><i class="fa-solid fa-circle-check"></i> Hadir</span></h5>
+                    <p>Selamat ulang tahun yang ke-17 Anindia cantik! Semoga makin dewasa, sehat selalu, pintar, dan semua cita-citanya terwujud yaa. 🥰❤️</p>
+                    <small>10 menit yang lalu</small>
+                </div>
+                <div class="wish-item">
+                    <h5>Kak Rian</h5>
+                    <p>HBD Nindia! Semoga harimu menyenangkan dan sukses terus sekolahnya! 🎉✨</p>
+                    <small>1 jam yang lalu</small>
+                </div>
+            </div>
+        </section>
+
+        <footer class="main-footer">
+            <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.</p>
+            <h3 class="script-font" style="font-size: 28px; margin: 20px 0 10px 0;">Thank You</h3>
+            <p class="serif-font" style="letter-spacing: 2px;">SEE YOU THERE</p>
+            <div class="footer-logo">
+                <i class="fa-solid fa-heart gold-icon"></i>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // Ambil nama tamu dari URL parameter (?to=Nama+Tamu)
+        const urlParams = new URLSearchParams(window.location.search);
+        const guestTo = urlParams.get('to');
+        if (guestTo) {
+            document.getElementById('guest-name').innerText = guestTo;
+        }
+
+        const myAudio = document.getElementById("bg-music");
+        const musicIcon = document.getElementById("music-icon");
+
+        // Fungsi Buka Undangan + Putar Musik
+        function openInvitation() {
+            // Jalankan Musik
+            myAudio.play().catch(function(error) {
+                console.log("Autoplay diblokir browser, memerlukan interaksi user langsung.");
+            });
+
+            // Animasi transisi halaman transparan ke menu utama
+            document.getElementById('cover-page').classList.add('fade-out');
+            setTimeout(() => {
+                document.getElementById('cover-page').style.display = 'none';
+                
+                const mainContent = document.getElementById('main-content');
+                mainContent.classList.remove('hidden');
+                mainContent.classList.add('fade-in');
+
+                // Tampilkan tombol kontrol lagu mengambang
+                document.getElementById('music-control').classList.remove('hidden');
+            }, 600);
+        }
+
+        // Fungsi Play / Pause Lagu Manual via Tombol Floating
+        function toggleMusic() {
+            if (myAudio.paused) {
+                myAudio.play();
+                musicIcon.className = "fa-solid fa-disc fa-spin";
+            } else {
+                myAudio.pause();
+                musicIcon.className = "fa-solid fa-play";
+            }
+        }
+
+        // Countdown Timer
+        const targetDate = new Date("August 15, 2026 17:00:00").getTime();
+        const countdownInterval = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById("days").innerText = "00";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                document.getElementById("seconds").innerText = "00";
+            }
+        }, 1000);
+
+        function handleRSVP(event) {
+            event.preventDefault();
+            alert("Terima kasih! Konfirmasi RSVP Anda telah berhasil disimpan.");
+        }
+
+        function addWish() {
+            const nameInput = document.getElementById('wish-name').value;
+            const textInput = document.getElementById('wish-text').value;
+            
+            if(!nameInput || !textInput) {
+                alert("Harap isi nama dan ucapan Anda!");
+                return;
+            }
+
+            const wishesBox = document.getElementById('wishes-box');
+            const newWish = document.createElement('div');
+            newWish.className = 'wish-item fade-in';
+            newWish.innerHTML = `
+                <h5>${nameInput} <span class="verified-badge"><i class="fa-solid fa-clock"></i> Baru saja</span></h5>
+                <p>${textInput}</p>
+                <small>Baru saja</small>
+            `;
+            
+            wishesBox.insertBefore(newWish, wishesBox.firstChild);
+            document.getElementById('wish-name').value = '';
+            document.getElementById('wish-text').value = '';
+        }
+    </script>
+</body>
+</html>
